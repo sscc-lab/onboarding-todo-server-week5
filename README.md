@@ -2,7 +2,7 @@
 
 SSCCOps Maintainer Onboarding 5회차(Framework Migration)를 시작할 때 쓰는 서버 코드입니다.
 4회차까지 완성한 FastAPI 서버이고, 5회차에서 이 코드를 Spring Boot로 옮깁니다.
-화면은 [onboarding-todo-web-week5](https://github.com/bell-person-ii/onboarding-todo-web-week5)에 있습니다.
+화면은 [onboarding-todo-web-week5](https://github.com/sscc-lab/onboarding-todo-web-week5)에 있습니다.
 
 ## 들어 있는 것
 
