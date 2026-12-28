@@ -11,6 +11,7 @@ SSCCOps Maintainer Onboarding 5회차(Framework Migration)를 시작할 때 쓰�
 - Router, Service, Repository로 나눈 구조와 pytest 테스트
 - Dockerfile, GitHub Actions(`ci-cd.yml`)
 - `AGENTS.md`, `backend-feature` Skill
+- `contract/`: 5회차에서 쓸 API 계약 테스트
 
 ## 시작하기
 
@@ -52,4 +53,54 @@ uvicorn app.main:app --port 8000    # http://localhost:8000/docs
 ```sql
 ALTER TABLE todo ADD COLUMN IF NOT EXISTS due_date DATE;
 ALTER TABLE todo ADD COLUMN IF NOT EXISTS priority VARCHAR(10) NOT NULL DEFAULT 'normal';
+```
+
+## 5회차 실습에서 쓰는 것
+
+### 1단계: 계약 테스트
+
+`contract/` 폴더를 씁니다. 이미 만들어 둔 자신의 server로 실습한다면 이 폴더를 그대로 복사하세요. 실행 방법은 [contract/README.md](contract/README.md)에 있습니다.
+
+### 2단계: build.gradle
+
+start.spring.io에서는 이제 Spring Boot 4.x만 고를 수 있습니다. 4.0.x로 받은 다음 `build.gradle`의 내용을 아래로 바꾸면 SSCCOps와 같은 3.5.9가 됩니다. 나머지 파일은 받은 그대로 씁니다.
+
+```groovy
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.9'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.sscc'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    runtimeOnly 'org.postgresql:postgresql'
+    runtimeOnly 'com.h2database:h2'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// 실행용 jar(bootJar) 하나만 만든다
+tasks.named('jar') {
+    enabled = false
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
 ```
